@@ -1,0 +1,110 @@
+1
+
+sudo wireshark
+
+dns /tls/up.addr==/tcp.port==/http.request.method
+
+sudo mkdir -p /var/www/html/tstlogin
+sudo nano login.html 
+ 
+html 
+CopyEdit 
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Test Login Page</title> 
+</head> 
+<body> 
+    <h2>Login Form</h2> 
+    <form action="login.php" method="post"> 
+        Username: <input type="text" name="username"><br><br> 
+        Password: <input type="password" name="password"><br><br> 
+        <input type="submit" value="Login"> 
+    </form> 
+</body> 
+</html> 
+
+sudo nano login.php 
+ 
+php 
+CopyEdit 
+<?php 
+$username = $_POST['username']; 
+$password = $_POST['password']; 
+ 
+echo "<h2>Login Attempt</h2>"; 
+echo "Username: " . $username . "<br>"; 
+echo "Password: " . $password . "<br>"; 
+?> 
+
+
+sudo service apache2 status 
+sudo service apache2 start 
+
+
+Locate POST packet. 
+● Right-click → Follow → TCP Stream.
+
+***********
+number 4
+************
+
+sudo apt update 
+sudo apt install -y docker.io
+sudo systemctl enable --now docker
+sudo docker --rm -d --name dvwa -p 8080:80 vulnerables/web-dvwa 
+
+127.0.0.1; echo INJECTION_SUCCESS
+127.0.0.1 && uname –a
+127.0.0.1; ping -c 2 127.0.0.1
+2>/dev/null | grep -C2 INJECTION_SUCCESS || echo "marker not found" 
+sudo docker exec -it dvwa bash -lc "tail -n 120 /var/log/apache2/access.log"
+
+
+
+***************
+number 5
+***********
+#include <stdio.h> 
+#include <string.h> 
+int main(void) 
+{ 
+char buff[15]; 
+int pass = 0; 
+printf("\n Enter the password : \n"); 
+gets(buff); 
+if(strcmp(buff, "thegeekstuff")) 
+{ 
+printf ("\n Wrong Password \n"); 
+
+} 
+else 
+{ 
+printf ("\n Correct Password \n"); 
+
+} 
+if(pass) 
+{ 
+
+printf ("\n Root privileges given to the user \n"); 
+} 
+return 0;}
+
+sudo apt update
+sudo apt install -y build-essential
+nano overflow.c
+gcc -g _o0 -fno-stack-protector -no-pie -std=c99 overflow.c -o overflow
+./overflow
+
+
+*************
+number 5
+*******************
+compare it tool
+
+diff text1.txt text2.txt
+cpm -l text1.txt text2.txt
+vimdiff text1.txt text2.txt
+sudo apt install meld -y
+meld text1.txt text2.txt
+diff -u text1.txt text2.txt > diff_rep.txt
